@@ -1,0 +1,281 @@
+/**
+ * 通用样式
+ */
+
+/* Firefox 滚动条样式 */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--el-border-color) var(--el-bg-color-page);
+}
+
+/* 滚动条样式 */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--el-bg-color-page);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--el-border-color);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--el-border-color-dark);
+}
+
+/* 卡片样式 */
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* 组件级变量覆盖默认外观，不接管焦点、校验、选择与禁用状态。 */
+.app-main .el-card {
+  --el-card-border-radius: var(--radius-card);
+  --el-card-border-color: var(--surface-border);
+  --el-card-bg-color: var(--surface-card);
+}
+
+.app-main .el-card__header {
+  border-bottom-color: var(--surface-border);
+}
+
+.app-main .el-table {
+  --el-table-bg-color: var(--surface-card);
+  --el-table-tr-bg-color: var(--surface-card);
+  --el-table-header-bg-color: var(--surface-inset);
+  --el-table-border-color: var(--surface-border);
+  --el-table-header-text-color: var(--el-text-color-primary);
+}
+
+.app-root .el-tabs__nav-wrap::after {
+  background-color: var(--surface-border);
+}
+
+.app-root .el-tabs__active-bar {
+  border-radius: var(--radius-chip);
+}
+
+/* Element Plus 的弹层会 teleport 到 body，使用组件本身的变量。 */
+html .el-dialog,
+html .el-message-box {
+  --el-dialog-border-radius: var(--radius-card);
+  --el-messagebox-border-radius: var(--radius-card);
+  border: 1px solid var(--surface-border);
+  box-shadow: var(--shadow-lg);
+}
+
+html .el-popper.is-light {
+  border-color: var(--surface-border);
+}
+
+html .el-dropdown-menu {
+  border-radius: var(--radius-panel);
+}
+
+/* 所有手机弹层使用同一实际视口，键盘和横屏不改变可达性。 */
+html.neko-mobile .el-overlay-dialog {
+  position: fixed;
+  inset: auto;
+  left: var(--neko-visible-left, 0px);
+  top: var(--neko-visible-top, 0px);
+  width: var(--neko-visible-width, 100vw);
+  height: var(--neko-visible-height, 100dvh);
+  box-sizing: border-box;
+  padding: max(12px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+html.neko-mobile .el-dialog {
+  margin: 0;
+  width: 100%;
+  max-width: min(560px, 100%);
+  max-height: 100%;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: var(--radius-card);
+}
+html.neko-mobile .el-dialog__header { flex: 0 0 auto; overflow-wrap: anywhere; }
+html.neko-mobile .el-dialog__body { min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+html.neko-mobile .el-dialog__footer { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
+html.neko-mobile .el-dialog__footer .el-button { margin-left: 0; min-height: 48px; }
+html.neko-mobile .el-message-box { max-width: calc(100vw - 24px); }
+html.neko-mobile .el-message-box { max-height: calc(var(--neko-visible-height, 100dvh) - 24px); overflow-y: auto; }
+html.neko-mobile .el-popper { max-width: calc(var(--neko-visible-width, 100vw) - 24px); max-height: calc(var(--neko-visible-height, 100dvh) - 24px); overflow-y: auto; overscroll-behavior: contain; }
+html.neko-mobile .el-drawer { max-width: 100%; max-height: var(--neko-visible-height, 100dvh); }
+html.neko-mobile .el-message-box__btns { flex-wrap: wrap; gap: 8px; }
+html.neko-mobile .el-message-box__btns .el-button { margin-left: 0; }
+
+/* 与 Android 触控尺寸一致；使用现有 Element Plus 控件，保留校验与输入行为。 */
+html.neko-mobile :is(button, [role="button"], .el-input__wrapper, .el-select__wrapper, .el-switch, .el-checkbox, .el-radio, .el-radio-button__inner, .el-checkbox-button__inner, .el-dropdown-menu__item) {
+  min-height: 48px !important;
+  box-sizing: border-box;
+}
+html.neko-mobile :is(button, [role="button"]) { min-width: 48px; white-space: normal; overflow-wrap: anywhere; }
+html.neko-mobile :is(.el-button, .el-radio-button__inner, .el-checkbox-button__inner) { height: auto; white-space: normal; }
+html.neko-mobile .el-button > span { white-space: normal; }
+html.neko-mobile :is(input:not([type="checkbox"]):not([type="radio"]), textarea, select) { min-width: 0; font-size: 16px; }
+html.neko-mobile .el-input__inner { min-height: 48px; }
+/* ElSwitch 原组件在整个包装器处理点击；扩大实际点击区，不添加第二层切换回调。 */
+html.neko-mobile .el-switch { min-width: 48px; height: auto; justify-content: center; }
+html.neko-mobile :is(.el-radio-group, .el-checkbox-group, .card-header) { flex-wrap: wrap; }
+html.neko-mobile .el-input-number { display: flex; width: 100%; height: auto; }
+html.neko-mobile .el-input-number .el-input { flex: 1; min-width: 0; order: 1; }
+html.neko-mobile :is(.el-input-number__decrease, .el-input-number__increase) { position: static; flex: 0 0 48px; width: 48px; height: 48px; }
+html.neko-mobile .el-input-number__increase { order: 2; }
+html.neko-mobile .el-input-number .el-input__wrapper { padding-inline: 8px; }
+html.neko-mobile .package-manager .main-grid { grid-template-columns: minmax(0, 1fr); }
+html.neko-mobile .package-manager :is(.selection-card, .operations-card, .content-stack) { min-width: 0; max-width: 100%; }
+html.neko-mobile .plugin-workbench .grid-section__grid { display: flex; flex-direction: column; gap: 0; }
+html.neko-mobile .plugin-workbench .grid-section__item { height: auto; }
+html.neko-mobile .plugin-workbench .grid-section__header { margin-bottom: 6px; }
+
+/* The dark palette uses light accent inks. Filled buttons need dark text;
+ * plain/text/link buttons keep their semantic accent on the neutral surface. */
+html.dark .el-button:is(.el-button--primary, .el-button--success, .el-button--warning, .el-button--danger, .el-button--info):not(.is-plain, .is-text, .is-link) {
+  --el-button-text-color: var(--on-primary);
+  --el-button-hover-text-color: var(--on-primary);
+  --el-button-active-text-color: var(--on-primary);
+  --el-button-disabled-text-color: color-mix(in srgb, var(--on-primary) 70%, transparent);
+}
+
+/* Segmented selections use a quiet tint instead of competing solid blocks. */
+html.dark .el-radio-button {
+  --el-radio-button-checked-text-color: var(--el-color-primary);
+  --el-radio-button-checked-bg-color: var(--el-color-primary-light-9);
+  --el-radio-button-checked-border-color: var(--el-color-primary-light-5);
+}
+
+html.dark .el-checkbox-button {
+  --el-checkbox-button-checked-text-color: var(--el-color-primary);
+  --el-checkbox-button-checked-bg-color: var(--el-color-primary-light-9);
+  --el-checkbox-button-checked-border-color: var(--el-color-primary-light-5);
+}
+
+/* Workbench segmented controls (group filter, layout switcher): an inset track
+ * holds borderless options; the selected option is a solid primary pill. */
+.wb-segmented {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  padding: 2px;
+  background: var(--surface-inset);
+  border: 1px solid var(--el-border-color-dark);
+  border-radius: var(--radius-control);
+  --wb-seg-on-bg: var(--el-color-primary);
+  --wb-seg-on-border: var(--el-color-primary);
+  --wb-seg-on-ink: var(--on-primary);
+  --wb-seg-on-weight: 600;
+}
+
+/* Everything selected is the unfiltered default: checked groups render as
+ * plain options so the row doesn't read as a bar of highlighted chips. Set on
+ * the items so it overrides whatever the theme gives the group. */
+.wb-segmented--all-selected .el-checkbox-button {
+  --wb-seg-on-bg: transparent;
+  --wb-seg-on-border: transparent;
+  --wb-seg-on-ink: var(--el-text-color-regular);
+  --wb-seg-on-weight: 500;
+}
+
+/* Each selector below is more specific than the Element Plus state rule it
+ * replaces, because Element's stylesheets may load after this one. Element
+ * otherwise outlines every segment, adds joining left borders and a -1px
+ * shadow to checked ones, and keeps a border on a clicked checkbox
+ * (.is-focus) after it is unchecked. */
+.wb-segmented:is(.el-radio-group, .el-checkbox-group)
+  :is(.el-radio-button, .el-checkbox-button) > :is(.el-radio-button__inner, .el-checkbox-button__inner) {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 11px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-chip);
+  outline: none;
+  box-shadow: none;
+  background: transparent;
+  color: var(--el-text-color-regular);
+  font-size: 12px;
+  font-weight: 500;
+  transition:
+    background-color var(--motion-duration-normal) var(--motion-ease-standard),
+    border-color var(--motion-duration-normal) var(--motion-ease-standard),
+    color var(--motion-duration-normal) var(--motion-ease-standard);
+}
+
+.wb-segmented:is(.el-radio-group, .el-checkbox-group)
+  :is(.el-radio-button, .el-checkbox-button) > :is(.el-radio-button__inner, .el-checkbox-button__inner):hover {
+  color: var(--el-color-primary);
+}
+
+.wb-segmented .el-radio-button.is-active .el-radio-button__original-radio:not(:disabled) + .el-radio-button__inner,
+.wb-segmented.el-checkbox-group .el-checkbox-button.is-checked > .el-checkbox-button__inner {
+  border-color: var(--wb-seg-on-border);
+  box-shadow: none;
+  background: var(--wb-seg-on-bg);
+  color: var(--wb-seg-on-ink);
+  font-weight: var(--wb-seg-on-weight);
+}
+
+.wb-segmented:is(.el-radio-group, .el-checkbox-group)
+  :is(.el-radio-button__original-radio, .el-checkbox-button__original):focus-visible
+  + :is(.el-radio-button__inner, .el-checkbox-button__inner) {
+  outline: 2px solid var(--el-color-primary);
+  outline-offset: 1px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wb-segmented:is(.el-radio-group, .el-checkbox-group)
+    :is(.el-radio-button, .el-checkbox-button) > :is(.el-radio-button__inner, .el-checkbox-button__inner) {
+    transition: none;
+  }
+}
+
+html.dark .el-checkbox {
+  --el-checkbox-checked-icon-color: var(--on-primary);
+}
+
+html.dark .el-radio__input.is-checked .el-radio__inner::after {
+  background: var(--on-primary);
+}
+
+/* 工具类 */
+.text-center {
+  text-align: center;
+}
+
+.text-right {
+  text-align: right;
+}
+
+.mt-sm {
+  margin-top: var(--spacing-sm);
+}
+
+.mt-md {
+  margin-top: var(--spacing-md);
+}
+
+.mt-lg {
+  margin-top: var(--spacing-lg);
+}
+
+.mb-sm {
+  margin-bottom: var(--spacing-sm);
+}
+
+.mb-md {
+  margin-bottom: var(--spacing-md);
+}
+
+.mb-lg {
+  margin-bottom: var(--spacing-lg);
+}

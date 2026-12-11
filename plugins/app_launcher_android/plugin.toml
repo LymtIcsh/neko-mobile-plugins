@@ -1,0 +1,26 @@
+[plugin]
+id = "app_launcher_android"
+name = "应用启动器 · 手机"
+version = "0.1.0"
+type = "plugin"
+description = "选择手机应用、保存别名并让角色请求打开。独立保存手机目标，不修改桌面启动器。系统受理不代表已确认打开；后台可能需要先回到应用前台。"
+entry = "plugin.plugins.app_launcher_android:AndroidAppLauncherPlugin"
+
+[plugin.author]
+name = "N.E.K.O. Android"
+
+[plugin.sdk]
+supported = ">=0.1.0,<0.3.0"
+
+[plugin.ui]
+enabled = true
+
+[[plugin.ui.panel]]
+id = "main"
+title = "手机应用"
+entry = "static/index.html"
+permissions = []
+
+[plugin_runtime]
+enabled = true
+auto_start = false

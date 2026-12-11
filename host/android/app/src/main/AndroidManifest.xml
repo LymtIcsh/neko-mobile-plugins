@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" xmlns:tools="http://schemas.android.com/tools">
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
+    <uses-permission android:name="android.permission.CAMERA" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MICROPHONE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_CAMERA" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PROJECTION" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_REMOTE_MESSAGING" />
+    <uses-feature android:name="android.hardware.camera.any" android:required="false" />
+    <queries>
+        <package android:name="com.tencent.mobileqq" />
+        <package android:name="com.tencent.mm" />
+        <package android:name="com.ss.android.ugc.aweme" />
+        <package android:name="com.ss.android.ugc.aweme.lite" />
+        <intent><action android:name="android.intent.action.TTS_SERVICE" /></intent>
+        <intent>
+            <action android:name="android.intent.action.MAIN" />
+            <category android:name="android.intent.category.LAUNCHER" />
+        </intent>
+    </queries>
+    <application android:name=".NekoApplication" android:allowBackup="false" android:fullBackupContent="@xml/backup_rules" android:dataExtractionRules="@xml/data_extraction_rules" tools:targetApi="31" android:label="@string/app_name" android:icon="@mipmap/ic_launcher" android:roundIcon="@mipmap/ic_launcher_round" android:theme="@style/Theme.NekoPet" android:usesCleartextTraffic="true" android:supportsRtl="true">
+        <receiver android:name=".plugin.PluginBootReceiver" android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.USER_UNLOCKED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+            </intent-filter>
+        </receiver>
+        <service android:name=".plugin.PluginRuntimeService" android:exported="false" android:foregroundServiceType="specialUse">
+            <property android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE" android:value="Restores explicitly enabled local pet plugins after device unlock with a persistent notification and stop control; no camera or microphone access" />
+        </service>
+        <activity android:name=".MainActivity" android:exported="true" android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+        <activity android:name=".web.OriginalSettingsActivity" android:exported="false" android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".media.SharedVideoActivity" android:exported="true" android:windowSoftInputMode="adjustResize" android:label="分享给宠物">
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="text/plain" />
+                <data android:mimeType="video/mp4" />
+            </intent-filter>
+        </activity>
+        <activity android:name=".web.WebInteractionActivity" android:exported="false" android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+        <activity android:name=".media.ScreenCaptureConsentActivity" android:exported="false" android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+        <activity android:name=".web.SocialConnectionsActivity" android:exported="false" android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".fusion.FusionActivity" android:exported="false" android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".fusion.LocalFusionActivity" android:exported="false" android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".platform.douyin.web.DouyinWebLoginActivity" android:exported="false" android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".platform.douyin.web.DouyinMessagingActivity" android:exported="false" android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".wxapi.WXEntryActivity" android:exported="true" android:launchMode="singleTop" android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+        <activity android:name=".douyinapi.DouYinEntryActivity" android:exported="true" android:launchMode="singleTop" android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+        <activity android:name="com.tencent.tauth.AuthActivity" android:exported="true" android:launchMode="singleTask" android:noHistory="true">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="${qqScheme}" />
+            </intent-filter>
+        </activity>
+        <activity android:name="com.tencent.connect.common.AssistActivity" android:exported="false" android:configChanges="orientation|keyboardHidden|screenSize" android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+        <service android:name=".platform.bilibili.BilibiliActivityService" android:exported="false" android:foregroundServiceType="specialUse">
+            <property android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE" android:value="User-started pet video activities with bounded intervals and a visible stop control" />
+        </service>
+        <service android:name=".platform.douyin.web.DouyinMessagingService" android:exported="false" android:foregroundServiceType="specialUse">
+            <property android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="User-started pet social automation with independent browser sessions and visible pause/stop notification controls" />
+        </service>
+        <service android:name=".plugin.NekoPluginService0" android:exported="false" android:process=":neko_plugin_0" />
+        <service android:name=".plugin.NekoPluginService1" android:exported="false" android:process=":neko_plugin_1" />
+        <service android:name=".plugin.NekoPluginService2" android:exported="false" android:process=":neko_plugin_2" />
+        <service android:name=".plugin.NekoPluginService3" android:exported="false" android:process=":neko_plugin_3" />
+        <service android:name=".plugin.NekoPluginService4" android:exported="false" android:process=":neko_plugin_4" />
+        <service android:name=".plugin.NekoPluginService5" android:exported="false" android:process=":neko_plugin_5" />
+        <service android:name=".plugin.NekoPluginService6" android:exported="false" android:process=":neko_plugin_6" />
+        <service android:name=".plugin.NekoPluginService7" android:exported="false" android:process=":neko_plugin_7" />
+        <service android:name=".media.ScreenCaptureService" android:exported="false" android:foregroundServiceType="mediaProjection" />
+        <service android:name=".phone.DouyinPhoneService" android:exported="true"
+            android:label="@string/douyin_phone_service"
+            android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
+            <intent-filter><action android:name="android.accessibilityservice.AccessibilityService" /></intent-filter>
+            <meta-data android:name="android.accessibilityservice" android:resource="@xml/douyin_accessibility" />
+        </service>
+        <service android:name=".media.WebMediaService" android:exported="false" android:foregroundServiceType="microphone|camera" />
+        <service android:name=".overlay.PetOverlayService" android:exported="false" android:foregroundServiceType="specialUse|microphone">
+            <property
+                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="User-started interactive original-character overlay with visible notification controls" />
+        </service>
+    </application>
+</manifest>

@@ -1,0 +1,27 @@
+[plugin]
+id = "douyin_android"
+name = "抖音手机入口"
+version = "0.1.0"
+type = "plugin"
+description = "在插件管理中打开手机抖音账号、私信和任务设置。传输由 Android 宿主管理；此插件启停不等同于平台连接启停。"
+entry = "plugin.plugins.douyin_android:DouyinAndroidPlugin"
+passive = true
+
+[plugin.author]
+name = "N.E.K.O. Android"
+
+[plugin.sdk]
+supported = ">=0.1.0,<0.3.0"
+
+[plugin.ui]
+enabled = true
+
+[[plugin.ui.panel]]
+id = "main"
+title = "手机抖音"
+entry = "static/index.html"
+permissions = []
+
+[plugin_runtime]
+enabled = true
+auto_start = false

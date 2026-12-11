@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>手机应用启动器</title></head><body>
+<style>body{margin:24px;color:#243f55;font:16px/1.6 system-ui}button{font:inherit;padding:12px;min-height:48px;border:1px solid #a9c5d8;background:#f4f8fb;border-radius:12px}</style>
+<h1>应用启动器 · 手机</h1><p id="status">启动插件后可使用原版应用启动器界面。</p><button id="start" type="button">启动应用启动器</button>
+<script>
+document.getElementById('start').onclick=async function(){
+  this.disabled=true;
+  try{
+    const csrf=await fetch('/security/csrf-token',{credentials:'same-origin'});
+    if(!csrf.ok)throw Error('无法取得页面操作凭证，请刷新');
+    const token=await csrf.json();
+    const response=await fetch('/plugin/app_launcher_android/start',{method:'POST',credentials:'same-origin',headers:{'X-CSRF-Token':token.csrf_token}});
+    if(!response.ok)throw Error('启动失败 HTTP '+response.status+'，请到插件详情查看日志');
+    location.reload();
+  }catch(error){document.getElementById('status').textContent=error.message;this.disabled=false}
+};
+</script>
+</body></html>

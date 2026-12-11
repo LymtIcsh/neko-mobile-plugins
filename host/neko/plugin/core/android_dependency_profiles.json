@@ -1,0 +1,24 @@
+{
+  "profiles": [
+    {
+      "id": "wechat-integration-0.1.3-android-1",
+      "plugin_id": "wechat_integration",
+      "version": "0.1.3",
+      "package_url": "https://github.com/xxynet/n.e.k.o_plugin_wechat_integration/releases/download/v0.1.3/wechat_integration.neko-plugin",
+      "package_sha256": "2c30f41f840e2c6eb93e1618f442ffbdd7dd491bc4165ac961b8d0e37cc70447",
+      "source_sha256": "d559641af8eb20c73d5afddf25346d6444fdadc03dabbe700fe78c9767da4bfd",
+      "python": "3.11",
+      "sdk": "0.1.0",
+      "abis": [
+        "arm64-v8a",
+        "x86_64"
+      ],
+      "host_requirements": [
+        "httpx==0.28.1",
+        "qrcode==8.2",
+        "Pillow==12.3.0"
+      ],
+      "validation": "dependency-policy-only; device-login-and-messaging-unverified"
+    }
+  ]
+}

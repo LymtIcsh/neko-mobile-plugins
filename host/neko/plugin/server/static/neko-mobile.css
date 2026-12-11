@@ -1,0 +1,13 @@
+/* 与原插件管理保持相同表面、边框和字号，入口与手机业务页共享语汇。 */
+:root { color-scheme:light dark; --page:#edf5fb; --card:#fff; --ink:#243f55; --muted:#506c80; --border:#dbe8f2; --accent:#248ab5; }
+* { box-sizing:border-box; }
+body { margin:0; padding:12px; background:var(--page); color:var(--ink); font:16px/1.65 'Segoe UI','Noto Sans SC',sans-serif; }
+main { width:100%; max-width:640px; margin:auto; }
+header { padding:16px; background:var(--card); border:1px solid var(--border); border-radius:16px; }
+.brand { color:var(--accent); font-weight:600; font-size:13px; }
+h1 { margin:4px 0 0; font-size:22px; }
+a { display:block; padding:12px 16px; min-height:48px; margin:16px 0; background:var(--card); color:var(--accent); border:1px solid var(--border); border-radius:12px; text-decoration:none; }
+a:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+p,small { overflow-wrap:anywhere; }
+small { color:var(--muted); }
+@media(prefers-color-scheme:dark) { :root { --page:#18232d; --card:#202e3a; --ink:#e7f2fa; --muted:#b1c5d5; --border:#3d5365; --accent:#82d1f0; } }
